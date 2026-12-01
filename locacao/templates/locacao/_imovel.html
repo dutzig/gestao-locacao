@@ -1,1 +1,1 @@
-{% if user.is_staff %}<a href="{% url 'locacao' loc.pk %}">{{ loc.imovel }}</a>{% else %}{{ loc.imovel }}{% endif %}
+{% if user.is_staff %}<a href="{% url 'locacao' loc.pk %}">{{ loc.imovel }}</a>{% else %}{{ loc.imovel }}{% endif %}{% with banco=loc.imovel.empresa.banco %}{% if banco %} <span class="banco banco-{{ banco|slugify }}" title="Recebe em {{ banco }}">{{ banco }}</span>{% endif %}{% endwith %}

@@ -290,3 +290,17 @@ details[open] summary { margin-bottom: var(--esp-2); }
 .cartao-valor { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .cartao-detalhe { font-size: var(--fs-pequena); color: var(--cor-texto-suave); font-variant-numeric: tabular-nums; }
 .tabela .linha-total th, .tabela .linha-total td { font-weight: 700; color: var(--cor-texto); border-top: 2px solid var(--cor-borda); }
+
+/* Banco de recebimento (dashboard): contorno, para não confundir com a situação */
+.banco {
+  display: inline-block;
+  padding: 0 var(--esp-2);
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: var(--fs-pequena);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--cor-neutro);
+}
+.banco-btg { color: #0b2f5b; background: #e3e9f2; }
+.banco-cef { color: #a04600; background: #fdeedd; }

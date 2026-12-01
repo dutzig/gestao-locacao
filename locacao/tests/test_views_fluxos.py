@@ -512,6 +512,12 @@ class FluxosTests(TestCase):
         self.assertContains(resp, f'action="{reverse("tarefa_nova")}"')
         self.assertContains(resp, reverse("tarefa_concluir", args=[t.pk]))
 
+    def test_dashboard_mostra_banco_do_imovel(self):
+        self.empresa.banco = "CEF"
+        self.empresa.save()
+        resp = self.client.get(reverse("dashboard"))
+        self.assertContains(resp, '<span class="banco banco-cef" title="Recebe em CEF">CEF</span>', html=True)
+
     def test_nav_staff_tem_reajustes_e_comissoes(self):
         resp = self.client.get(reverse("tarefas"))
         self.assertContains(resp, f'href="{reverse("reajustes")}"')
